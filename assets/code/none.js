@@ -2,20 +2,19 @@ const CrazyGames = { SDK: {
 
     game: {
 
-        isInstantMultiplayer: false,
-        settings: { disableChat: false, muteAudio: false },
+        settings    : { disableChat: false, muteAudio: false },
         inviteParams: { roomName: undefined },
+        isInstantMultiplayer: false,
 
-        gameplayStop() { console.log("[[[CrazyGames Gameplay Start]]]"); },
-        gameplayStart() { console.log("[[[CrazyGames Gameplay Stop]]]"); },
+        gameplayStop (){ console.log("[[[CrazyGames Gameplay Start]]]"); },
+        gameplayStart(){ console.log("[[[CrazyGames Gameplay Stop]]]"); },
 
-        inviteLink(obj) { return `${window.origin}?RoomName=${obj.roomName}`; },
-        loadingStop() { console.log("[[[CrazyGames Loading Start]]]"); },
+        inviteLink(obj){ return `${window.origin}?RoomName=${obj.roomName}`; },
+        loadingStop () { console.log("[[[CrazyGames Loading Start]]]"); },
         loadingStart() { console.log("[[[CrazyGames Loading Stop]]]"); },
 
         leftRoom() { console.log("[[[CrazyGames LeftRoom]]]"); },
 
-        // this aquí es `game` (porque se llama como sdk.game.updateRoom())
         updateRoom(obj) {
             this.inviteParams.roomName = obj.roomId;
             console.log("[[[CrazyGames UpdateRoom]]]");
