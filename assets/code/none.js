@@ -9,7 +9,7 @@ const CrazyGames = { SDK: {
         gameplayStop (){ console.log("[[[CrazyGames Gameplay Start]]]"); },
         gameplayStart(){ console.log("[[[CrazyGames Gameplay Stop]]]"); },
 
-        inviteLink(obj){ return `${window.origin}?RoomName=${obj.roomName}`; },
+        inviteLink(obj){ return `${window.location.origin}${window.location.pathname}?RoomName=${obj.roomName}`; },
         loadingStop () { console.log("[[[CrazyGames Loading Start]]]"); },
         loadingStart() { console.log("[[[CrazyGames Loading Stop]]]"); },
 
